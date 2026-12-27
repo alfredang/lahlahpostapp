@@ -33,7 +33,7 @@ enum Config {
         if DemoServer.isOn { return URL(string: "https://demo.invalid")! }
         if let s = ProcessInfo.processInfo.environment["LAHLAH_SERVER"], let u = URL(string: s) { return u }
         #endif
-        return URL(string: "https://socialmediapost.tertiaryinfotech.com")!
+        return URL(string: "https://lahlahpost.tertiaryinfotech.com")!
     }()
     static let privacy = URL(string: "https://www.tertiaryinfotech.com/privacy")!
     static let terms = URL(string: "https://www.tertiaryinfotech.com/terms")!

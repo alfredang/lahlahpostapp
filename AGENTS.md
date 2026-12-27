@@ -2,7 +2,7 @@
 
 SwiftUI, Swift 6, iOS 18+, universal. Bundle id `com.tertiaryinfotech.lahlahpost`, team `GU9WTSTX9M`.
 Android twin: `~/projects/tertiary/mobile/Android/lahlahpostapp` (`sg.com.tertiarycourses.lahlahpost`).
-Backend: `~/projects/tertiary/lahlahpost`, live at `https://socialmediapost.tertiaryinfotech.com`.
+Backend: `~/projects/tertiary/lahlahpost`, live at `https://lahlahpost.tertiaryinfotech.com`.
 
 - `project.yml` is the source; `LahLahPost.xcodeproj` is generated. Run `xcodegen generate` after adding a file.
 - `Mode` (Models.swift) has the two kinds of post and their channels. Social marketing uses `/api/internal/social-copy` and `/api/internal/image`, so the website must be deployed first.
