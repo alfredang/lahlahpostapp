@@ -1,0 +1,71 @@
+name: LahLahPost
+options:
+  bundleIdPrefix: com.tertiaryinfotech
+  deploymentTarget: { iOS: "18.0" }
+  developmentLanguage: en
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "2"
+    DEVELOPMENT_TEAM: "GU9WTSTX9M"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_STRICT_CONCURRENCY: complete
+
+targets:
+  LahLahPost:
+    type: application
+    platform: iOS
+    sources: [LahLahPost]
+    info:
+      path: LahLahPost/Info.plist
+      properties:
+        CFBundleDisplayName: LahLah Post
+        CFBundleIconName: AppIcon
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: { UIColorName: LaunchBackground }
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # A development server on this Mac. App Transport Security still blocks
+        # plain http to the internet.
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tertiaryinfotech.lahlahpost
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      configs:
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Apple Distribution: Alfred Ang (GU9WTSTX9M)"
+          PROVISIONING_PROFILE_SPECIFIER: "LahLah Post App Store"
+
+  LahLahPostTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: LahLahPost }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
+
+  LahLahPostUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: LahLahPost }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
+
+schemes:
+  LahLahPost:
+    build: { targets: { LahLahPost: all } }
+    test: { targets: [LahLahPostTests, LahLahPostUITests] }
