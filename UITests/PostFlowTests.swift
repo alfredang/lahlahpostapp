@@ -34,6 +34,36 @@ final class PostFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["send"].waitForExistence(timeout: 10))
     }
 
+    func testSignInHero() {
+        app.launch()
+        XCTAssertTrue(app.buttons["A social post"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["A video"].isSelected)
+        shot("hero-video")
+        app.buttons["A social post"].tap()
+        XCTAssertTrue(app.buttons["A social post"].isSelected)
+        sleep(3)
+        shot("hero-social")
+        app.textFields["email"].tap()
+        app.textFields["email"].typeText("sunny@example.com")
+        sleep(1)
+        shot("hero-typing")
+        XCTAssertTrue(app.buttons["submit"].isHittable, "the button stays above the keyboard")
+        app.buttons["submit"].tap()
+        XCTAssertTrue(app.textFields["code"].waitForExistence(timeout: 10))
+        sleep(1)
+        shot("hero-code")
+        XCTAssertTrue(app.textFields["code"].isHittable)
+        guard UIDevice.current.userInterfaceIdiom == .pad else { return }
+        app.terminate()
+        app.launch()
+        shot("hero-upright")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        sleep(4)
+        shot("hero-landscape")
+        XCTAssertTrue(app.buttons["submit"].isHittable)
+    }
+
     /// Taps the button in the confirmation, not the one behind it with the same name.
     private func confirm(_ name: String) {
         let all = app.buttons.matching(identifier: name)
